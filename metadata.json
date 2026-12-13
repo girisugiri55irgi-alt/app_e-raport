@@ -1,6 +1,6 @@
 {
-  "name": "TK Birrul Walidain - LMS & Monitoring Evaluasi Belajar",
-  "description": "Sistem Website Monitoring, Evaluasi Belajar Anak, dan Learning Management System (LMS) Terpadu TK Birrul Walidain untuk Admin, Guru Kelas, dan Orang Tua/Wali Murid.",
+  "name": "E-Raport SMK Pembangunan Cibadak",
+  "description": "Sistem Informasi Penilaian Akademik dan E-Raport Kurikulum Merdeka SMK Pembangunan Cibadak untuk Program Keahlian TJKT, MPLB, dan DKV.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

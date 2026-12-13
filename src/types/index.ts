@@ -1,174 +1,185 @@
-export type UserRole = 'admin' | 'guru' | 'orang_tua';
+export type MajorCode = 'TJKT' | 'MPLB' | 'DKV';
+export type GradeLevel = 'X' | 'XI' | 'XII';
+export type SemesterType = 'Ganjil' | 'Genap';
+export type UserRole = 'admin' | 'guru' | 'siswa';
+export type PredicateCode = 'A' | 'B' | 'C' | 'D';
+export type P5Rating = 'BB' | 'MB' | 'BSH' | 'SB';
 
-export interface User {
-  id: string;
-  name: string;
+export type NavTab =
+  | 'overview'
+  | 'students'
+  | 'subjects'
+  | 'grading'
+  | 'homeroom'
+  | 'leger'
+  | 'raport'
+  | 'settings';
+
+export interface SchoolConfig {
+  schoolName: string;
+  foundationName: string;
+  npsn: string;
+  nss: string;
+  address: string;
+  district: string;
+  regency: string;
+  province: string;
+  postalCode: string;
+  phone: string;
   email: string;
-  role: UserRole;
-  avatar?: string;
-  assignedClass?: string;
-  relatedStudentId?: string;
-  status: 'Aktif' | 'Nonaktif';
+  website: string;
+  principalName: string;
+  principalNip: string;
+  academicYear: string;
+  semester: SemesterType;
+  reportIssueDate: string;
+  isPublished: boolean;
 }
 
-export interface Student {
-  id: string;
-  nisn: string;
+export interface MajorInfo {
+  code: MajorCode;
   name: string;
-  birthDate: string;
-  gender: 'Laki-laki' | 'Perempuan';
-  className: string;
-  classId: string;
-  address: string;
-  parentName: string;
-  parentPhone: string;
-  avatar: string;
+  programName: string;
+  accreditation: string;
+  headOfProgram: string;
+  headNip: string;
+  description: string;
+  coreSkills: string[];
+}
+
+export interface Classroom {
+  id: string;
+  name: string;
+  major: MajorCode;
+  gradeLevel: GradeLevel;
+  phase: 'Fase E' | 'Fase F';
+  homeroomTeacherName: string;
+  homeroomTeacherNip: string;
 }
 
 export interface Teacher {
   id: string;
   nip: string;
   name: string;
-  assignedClass: string;
-  phone: string;
   email: string;
-  specialization: string;
+  phone: string;
+  specialty: string;
+  majors: MajorCode[];
+  homeroomClassId?: string;
 }
 
-export interface ClassRoom {
+export interface Student {
   id: string;
+  nis: string;
+  nisn: string;
   name: string;
-  academicYear: string;
-  homeroomTeacher: string;
-  studentCount: number;
+  gender: 'L' | 'P';
+  birthPlace: string;
+  birthDate: string;
+  religion: string;
+  classId: string;
+  major: MajorCode;
+  gradeLevel: GradeLevel;
+  parentName: string;
+  parentPhone: string;
+  address: string;
+  status: 'Aktif' | 'PKL' | 'Lulus';
 }
 
-export type AssessmentAspectId = 'nam' | 'fm' | 'kog' | 'bhs' | 'sosem' | 'seni';
-
-export interface AssessmentAspect {
-  id: AssessmentAspectId;
+export interface Subject {
+  id: string;
   code: string;
   name: string;
-  description: string;
-  color: string;
+  group: 'Umum' | 'Kejuruan';
+  majors: MajorCode[];
+  gradeLevels: GradeLevel[];
+  kktp: number;
+  teacherName: string;
+  tpSummary: string;
 }
 
-export type AchievementLevel = 'BB' | 'MB' | 'BSH' | 'BSB';
-
-export interface DevelopmentRecord {
+export interface GradeRecord {
   id: string;
   studentId: string;
-  studentName: string;
-  aspectId: AssessmentAspectId;
-  aspectName: string;
-  date: string;
-  achievementLevel: AchievementLevel;
-  teacherNotes: string;
-  photoUrl?: string;
-  teacherName: string;
-  parentFeedback?: string;
-  parentFeedbackDate?: string;
+  subjectId: string;
+  semester: SemesterType;
+  academicYear: string;
+  formatif: number;
+  sumatifLingkup: number;
+  sts: number;
+  sas: number;
+  finalScore: number;
+  predicate: PredicateCode;
+  competencyNote: string;
+  updatedAt: string;
 }
-
-export type AttendanceStatus = 'hadir' | 'izin' | 'sakit' | 'alfa';
 
 export interface AttendanceRecord {
   id: string;
   studentId: string;
-  studentName: string;
-  date: string; // YYYY-MM-DD
-  status: AttendanceStatus;
-  note?: string;
-  classId: string;
+  semester: SemesterType;
+  academicYear: string;
+  sakit: number;
+  izin: number;
+  alpha: number;
 }
 
-export interface LearningMaterial {
+export interface ExtracurricularRecord {
   id: string;
-  title: string;
-  classId: string;
-  category: string;
-  description: string;
-  fileUrl?: string;
-  fileName: string;
-  fileType: 'pdf' | 'video' | 'audio' | 'image' | 'worksheet';
-  uploadDate: string;
-  teacherName: string;
-  downloadCount: number;
-}
-
-export interface Assignment {
-  id: string;
-  title: string;
-  classId: string;
-  subject: string;
-  description: string;
-  instructions: string;
-  dueDate: string;
-  teacherName: string;
-  createdAt: string;
-  worksheetUrl?: string;
-  worksheetName?: string;
-  aspect?: AssessmentAspectId;
-  learningObjectives?: string[];
-}
-
-export interface Submission {
-  id: string;
-  receiptNumber?: string;
-  assignmentId: string;
-  assignmentTitle: string;
   studentId: string;
-  studentName: string;
-  submittedAt: string;
-  parentNotes: string;
-  fileUrl: string;
-  fileName: string;
-  audioUrl?: string;
-  drawingUrl?: string;
-  independenceLevel?: 'Mandiri Penuh' | 'Didampingi Sedang' | 'Bimbingan Penuh';
-  durationSpent?: string;
-  childMood?: string;
-  status: 'pending' | 'graded' | 'revision';
-  ratingStars?: number; // 1 to 5 stars for kindergarten
-  achievementLevel?: AchievementLevel;
-  feedback?: string;
-  revisionNote?: string;
-  gradedAt?: string;
-  gradedBy?: string;
-}
-
-export interface GalleryItem {
-  id: string;
-  title: string;
+  semester: SemesterType;
+  academicYear: string;
+  name: string;
+  predicate: 'Sangat Baik' | 'Baik' | 'Cukup';
   description: string;
-  classId: string;
-  date: string;
-  imageUrl: string;
-  category: string;
 }
 
-export interface PPDBRegistration {
+export interface PklRecord {
   id: string;
-  regNumber: string;
-  studentName: string;
-  birthDate: string;
-  gender: 'Laki-laki' | 'Perempuan';
-  program: 'Playgroup' | 'TK A' | 'TK B';
-  parentName: string;
-  parentPhone: string;
-  address: string;
-  status: 'Menunggu Verifikasi' | 'Diterima' | 'Jadwal Observasi';
-  createdAt: string;
+  studentId: string;
+  semester: SemesterType;
+  academicYear: string;
+  companyName: string;
+  location: string;
+  durationMonths: number;
+  supervisorName: string;
+  score: number;
+  description: string;
 }
 
-export interface SchoolActivity {
+export interface HomeroomNote {
+  id: string;
+  studentId: string;
+  semester: SemesterType;
+  academicYear: string;
+  academicNote: string;
+  characterNote: string;
+  decisionStatus: string;
+}
+
+export interface P5Project {
   id: string;
   title: string;
-  date: string;
-  category: string;
-  summary: string;
-  content: string;
-  imageUrl: string;
-  badge: string;
+  theme: string;
+  dimension: string;
+  gradeLevel: GradeLevel;
+  description: string;
 }
 
+export interface P5Assessment {
+  id: string;
+  studentId: string;
+  projectId: string;
+  semester: SemesterType;
+  academicYear: string;
+  rating: P5Rating;
+  note: string;
+}
+
+export interface ActiveSession {
+  role: UserRole;
+  displayName: string;
+  subtitle: string;
+  teacherId?: string;
+  studentId?: string;
+}
